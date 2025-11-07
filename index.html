@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BELIEVE ME!</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-size: 45px;
+      cursor: pointer;
+      user-select: none;
+      padding: 20px 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transition: all 0.2s ease;
+    }
+    h1:hover {
+      transform: scale(1.05);
+      color: #ff4d6d;
+      text-shadow: 0 0 10px #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="clickme">💢 Don't Click Mee! 💢</h1>
+
+  <script>
+    document.getElementById("clickme").addEventListener("click", () => {
+      const newTab = window.open("", "_blank");
+      if (!newTab) {
+        alert("Please allow pop-ups for this prank 😏");
+        return;
+      }
+
+      newTab.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>You Got RickRolled!</title>
+          <style>
+            html, body {
+              height: 100%;
+              margin: 0;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              background: black;
+              color: white;
+              font-family: Arial, sans-serif;
+              text-align: center;
+            }
+            h1 {
+              font-size: 40px;
+              margin-bottom: 20px;
+              color: #ff4d6d;
+              text-shadow: 0 0 20px #ff4d6d;
+            }
+            video {
+              width: 90%;
+              max-width: 800px;
+              border-radius: 12px;
+              box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            }
+          </style>
+        </head>
+        <body>
+          <h1>You Got RickRolled 😈</h1>
+          <video autoplay loop controls playsinline>
+            <source src="rickroll.mp4.mp4" type="video/mp4">
+            Your browser doesn't support HTML5 video.
+          </video>
+        </body>
+        </html>
+      `);
+      newTab.document.close();
+    });
+  </script>
+</body>
+</html>
